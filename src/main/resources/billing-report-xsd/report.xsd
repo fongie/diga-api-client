@@ -15,7 +15,7 @@
             nachvollziehbar dokumentiert wird.</xs:documentation>
     </xs:annotation>
 
-    <xs:import namespace="http://www.xoev.de/de/validator/framework/1/scenarios" />
+    <xs:import namespace="http://www.xoev.de/de/validator/framework/1/scenarios" schemaLocation="scenarios.xsd" />
     <xs:element name="report">
         <xs:annotation>
             <xs:documentation>Prüfbericht (das einzige Wurzelelement in diesem Schema)</xs:documentation>
