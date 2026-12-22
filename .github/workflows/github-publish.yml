@@ -2,18 +2,26 @@ on:
   release:
     types: [ created ]
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Tag to publish, e.g. 3.0.2"
+        required: true
 
 jobs:
   deploy:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version || github.ref_name }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.VERSION }}
       - uses: actions/setup-java@v4
         with:
           java-version: 17
           distribution: corretto
           cache: maven
-      - run: mvn org.codehaus.mojo:versions-maven-plugin:2.7:set -DnewVersion=${GITHUB_REF##*/}
+      - run: mvn org.codehaus.mojo:versions-maven-plugin:2.7:set -DnewVersion=$VERSION
       - run: mvn -Prelease deploy
         env:
           GITHUB_TOKEN: ${{ github.token }}
