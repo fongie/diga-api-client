@@ -10,3 +10,10 @@ updates:
     schedule:
       interval: "monthly"
       day: "monday"
+    groups:
+      patch-updates:
+        patterns: ["*"]
+        update-types: ["patch"]
+      minor-updates:
+        patterns: ["*"]
+        update-types: ["minor"]
